@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TransparanPro V2 – Transparansi Pengadaan Pemerintah</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/6.11.1/ethers.umd.min.js"></script>
+<style>
+:root{--ink:#0f1f3d;--mute:#5b6b86;--bg:#e9eef3;--card:#fff;--line:#d3dce6;--ok:#0b7a5a;--wait:#b7791f;--bad:#b42318;--accent:#1f4fd8;--r:14px}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+header{background:var(--ink);color:#fff;padding:14px 28px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;position:sticky;top:0;z-index:5}
+.brand{font-weight:800;font-size:20px;letter-spacing:-.3px;margin-right:auto}
+.brand small{display:block;font-weight:400;font-size:12px;opacity:.7;letter-spacing:0}
+.chip{padding:4px 12px;border-radius:99px;background:rgba(255,255,255,.14);font-size:13px}
+button{font:inherit;font-weight:700;border:0;border-radius:10px;padding:10px 16px;cursor:pointer;background:var(--accent);color:#fff;transition:transform .12s,opacity .12s}
+button:hover{transform:translateY(-1px)}button:disabled{opacity:.5;cursor:wait}
+button.ghost{background:transparent;color:var(--accent);border:1.5px solid var(--accent)}
+button.go{background:var(--ok)}
+:focus-visible{outline:3px solid #7aa2ff;outline-offset:2px}
+.hero{padding:44px 28px 28px;max-width:1180px;margin:auto}
+.hero h1{font-size:clamp(28px,4.4vw,46px);line-height:1.1;margin:0 0 10px;letter-spacing:-1px;max-width:760px}
+.hero p{color:var(--mute);max-width:640px;margin:0 0 22px}
+.stats{display:flex;gap:14px;flex-wrap:wrap}
+.stat{background:var(--card);border-radius:var(--r);padding:14px 20px;min-width:170px;border:1px solid var(--line)}
+.stat b{display:block;font-size:26px;letter-spacing:-.5px}.stat span{font-size:13px;color:var(--mute)}
+main{max-width:1180px;margin:auto;padding:0 28px 60px;display:grid;grid-template-columns:1fr 340px;gap:22px}
+@media(max-width:900px){main{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;margin-bottom:18px}
+.panel h3{margin:0 0 12px;font-size:17px}
+.proj-head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+.proj-head h3{margin:0}.addr{font-size:12px;color:var(--mute);word-break:break-all}
+.ledger{display:flex;gap:5px;margin:14px 0}
+.seg{flex:1;height:12px;border-radius:4px;background:var(--line)}.seg.Submitted{background:var(--wait)}.seg.Paid{background:var(--ok)}.seg.Rejected{background:var(--bad)}.seg.Cancelled{background:#9aa5b8}
+.ms{display:grid;grid-template-columns:1fr auto;gap:8px;padding:10px 0;border-top:1px dashed var(--line);align-items:center;font-size:14px}
+.badge{font-size:12px;font-weight:700;padding:2px 10px;border-radius:99px;background:var(--line)}
+.badge.Submitted{background:#fdf0d5;color:var(--wait)}.badge.Paid{background:#d5f3e8;color:var(--ok)}.badge.Rejected{background:#fde4e1;color:var(--bad)}.badge.Cancelled{background:#e3e8ef;color:var(--mute)}
+button.bad{background:var(--bad)}
+.reason{font-size:13px;color:var(--bad);grid-column:1/-1}
+.row-act{grid-column:1/-1;display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;align-items:center}
+.row-act input[type=text]{width:220px}
+a{color:var(--accent)}
+label{display:block;font-size:13px;font-weight:700;margin:10px 0 4px}
+input,textarea{width:100%;font:inherit;padding:9px 11px;border:1.5px solid var(--line);border-radius:9px;background:#fbfcfe}
+textarea{min-height:86px;resize:vertical}
+.empty{color:var(--mute);text-align:center;padding:30px 10px}
+#feed{list-style:none;margin:0;padding:0;font-size:13px;max-height:240px;overflow:auto}
+#feed li{padding:7px 0;border-bottom:1px dashed var(--line)}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 20px;border-radius:12px;max-width:92vw;display:none;z-index:9;font-size:14px}
+.hide{display:none!important}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">TransparanPro<small>Pengadaan pemerintah yang bisa diperiksa siapa saja</small></div>
+  <span class="chip" id="walletStatus">Belum terhubung</span>
+  <span class="chip hide" id="roleChip"></span>
+  <button id="btnConnect">Hubungkan MetaMask</button>
+</header>
+
+<section class="hero">
+  <h1>Dana proyek hanya cair saat pekerjaan terbukti selesai.</h1>
+  <p>Kontrak dan bukti progres tersimpan di IPFS, pencairan diatur smart contract di Sepolia, dan setiap tahap tercatat permanen.</p>
+  <div class="stats">
+    <div class="stat"><b id="stCount">0</b><span>Proyek tercatat</span></div>
+    <div class="stat"><b id="stLocked">0 ETH</b><span>Dana tertahan di escrow</span></div>
+    <div class="stat"><b id="stPaid">0 ETH</b><span>Dana sudah dicairkan</span></div>
+    <div class="stat"><b id="stRefund">0 ETH</b><span>Dana dikembalikan (batal)</span></div>
+  </div>
+</section>
+
+<main>
+  <div>
+    <div class="panel" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+      <h3 style="margin:0">Daftar proyek</h3>
+      <button class="ghost" id="btnRead">Muat ulang data</button>
+    </div>
+    <div id="projects"><div class="panel empty">Hubungkan dompet untuk melihat proyek.</div></div>
+  </div>
+
+  <aside>
+    <div class="panel">
+      <h3>Pengaturan IPFS (Pinata)</h3>
+      <label for="jwt">Pinata JWT</label>
+      <input id="jwt" type="password" placeholder="Tempel JWT dari dashboard Pinata">
+      <small style="color:var(--mute)">Disimpan di browser Anda saja.</small>
+    </div>
+
+    <div class="panel hide" id="adminPanel">
+      <h3>Buat proyek baru (Admin)</h3>
+      <label for="pName">Nama proyek</label><input id="pName" placeholder="Pengadaan laptop sekolah">
+      <label for="pVendor">Alamat wallet vendor</label><input id="pVendor" placeholder="0x...">
+      <label for="pFile">Dokumen kontrak (PDF)</label><input id="pFile" type="file" accept=".pdf,image/*">
+      <label for="pMs">Milestone (satu per baris: judul | jumlah ETH)</label>
+      <textarea id="pMs" placeholder="Pengiriman tahap 1 | 0.01&#10;Instalasi | 0.02"></textarea>
+      <button id="btnCreate" style="margin-top:12px;width:100%">Buat proyek &amp; setor dana</button>
+      <hr style="border:0;border-top:1px dashed var(--line);margin:16px 0">
+      <label for="aAddr">Tambah auditor</label>
+      <input id="aAddr" placeholder="0x...">
+      <button class="ghost" id="btnAuditor" style="margin-top:8px;width:100%">Jadikan auditor</button>
+    </div>
+
+    <div class="panel">
+      <h3>Aktivitas on-chain</h3>
+      <ul id="feed"><li style="color:var(--mute)">Menunggu event dari kontrak…</li></ul>
+    </div>
+  </aside>
+</main>
+<div id="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>
