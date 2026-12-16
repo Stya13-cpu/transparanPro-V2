@@ -62,7 +62,7 @@ Smart contract: Solidity ^0.8.20, OpenZeppelin v5 (`ERC721URIStorage`, `Ownable`
 ## Deployment
 
 - Jaringan: Ethereum Sepolia Testnet
-- Alamat kontrak V2: `I0x46A088be63c70BB82401785E02225422B2EA96F6` 
+- Alamat kontrak V2: `0x46A088be63c70BB82401785E02225422B2EA96F6` 
 - Etherscan (terverifikasi): `https://sepolia.etherscan.io/address/0x46A088be63c70BB82401785E02225422B2EA96F6#code`
 
 Setelah deploy, tempel alamat kontrak ke konstanta `CONTRACT_ADDRESS` di `app.js`.
