@@ -1,6 +1,4 @@
 // ===== Konfigurasi =====
-// GANTI dengan alamat kontrak TransparanProV2 setelah di-deploy ke Sepolia.
-// (Alamat V1 tidak boleh dipakai: ABI-nya berbeda.)
 const CONTRACT_ADDRESS = "0x46A088be63c70BB82401785E02225422B2EA96F6";
 const SEPOLIA_CHAIN_ID = 11155111n;
 const GATEWAY = "https://gateway.pinata.cloud/ipfs/";
