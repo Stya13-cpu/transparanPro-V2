@@ -19,7 +19,6 @@ Setelah semua milestone lunas, vendor menerima NFT (ERC-721) sebagai sertifikat 
 | Vendor | Mengunggah bukti progres (CID IPFS), mengunggah ulang bukti jika ditolak, mundur dari proyek |
 | Auditor | Menyetujui milestone (dana cair) atau menolaknya dengan alasan |
 
-## Yang Baru di V2
 
 | Fitur | Fungsi | Aturan |
 |---|---|---|
