@@ -1,7 +1,7 @@
 // ===== Konfigurasi =====
 const CONTRACT_ADDRESS = "0x46A088be63c70BB82401785E02225422B2EA96F6";
 const SEPOLIA_CHAIN_ID = 11155111n;
-const GATEWAY = "https://gateway.pinata.cloud/ipfs/";
+const GATEWAY = "https://coral-rapid-dove-279.mypinata.cloud/ipfs/";
 const ABI = [
   "function owner() view returns (address)",
   "function auditors(address) view returns (bool)",
