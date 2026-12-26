@@ -19,7 +19,12 @@ const ABI = [
   "event MilestonePaid(uint256 indexed id,uint256 index,uint256 amount)",
   "event MilestoneRejected(uint256 indexed id,uint256 index,string reason)",
   "event ProjectCancelled(uint256 indexed id,address indexed by,uint256 refund,string reason)",
-  "event ProjectCompleted(uint256 indexed id,uint256 tokenId)"
+  "event ProjectCompleted(uint256 indexed id,uint256 tokenId)",
+  "error NotAuditor()", "error NotVendor()", "error NotParty()", "error ProjectNotFound()", "error ProjectClosed()",
+  "error InvalidInput()", "error WrongFunding(uint256 expected,uint256 sent)", "error WrongOrder(uint256 expectedIndex)",
+  "error NotSubmitted()", "error AlreadySubmitted()", "error PendingReview()", "error TransferFailed()",
+  "error OwnableUnauthorizedAccount(address account)"
+];
 ];
 const STATUS = ["Pending", "Submitted", "Paid", "Rejected"];
 const STATUS_ID = ["Belum dikerjakan", "Menunggu verifikasi", "Sudah dicairkan", "Ditolak, perlu bukti baru"];
@@ -201,7 +206,7 @@ function feed(text) {
 function setupEvents() {
   contract.removeAllListeners();
   contract.on("ProjectCreated", (id, v, t) => { feed(`Proyek #${id} dibuat (${ethers.formatEther(t)} ETH)`); readData(); });
-  contract.on("EvidenceSubmitted", (id, i) => feed(`Bukti milestone ${Number(i) + 1} proyek #${id} diunggah`));
+   contract.on("EvidenceSubmitted", (id, i) => { feed(`Bukti milestone ${Number(i) + 1} proyek #${id} diunggah`); readData(); });
   contract.on("MilestonePaid", (id, i, a) => { feed(`Milestone ${Number(i) + 1} proyek #${id} cair: ${ethers.formatEther(a)} ETH`); readData(); });
   contract.on("MilestoneRejected", (id, i, r) => { feed(`Milestone ${Number(i) + 1} proyek #${id} ditolak: ${r}`); readData(); });
   contract.on("ProjectCancelled", (id, by, rf, r) => { feed(`Proyek #${id} dibatalkan, refund ${ethers.formatEther(rf)} ETH (${r})`); readData(); });
@@ -242,3 +247,9 @@ $("projects").addEventListener("click", (e) => {
   if (b.dataset.cx) cancelProject(Number(b.dataset.cx));
 });
 $("jwt").value = localStorage.getItem("pinataJwt") || "";
+
+
+// Muat ulang halaman saat akun atau jaringan MetaMask diganti
+window.ethereum?.on("accountsChanged", () => location.reload());
+window.ethereum?.on("chainChanged", () => location.reload());
+
