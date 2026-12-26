@@ -25,7 +25,6 @@ const ABI = [
   "error NotSubmitted()", "error AlreadySubmitted()", "error PendingReview()", "error TransferFailed()",
   "error OwnableUnauthorizedAccount(address account)"
 ];
-];
 const STATUS = ["Pending", "Submitted", "Paid", "Rejected"];
 const STATUS_ID = ["Belum dikerjakan", "Menunggu verifikasi", "Sudah dicairkan", "Ditolak, perlu bukti baru"];
 
