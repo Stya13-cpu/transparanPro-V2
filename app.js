@@ -215,7 +215,8 @@ function setupEvents() {
 // ===== Penanganan error (custom error Solidity ikut diterjemahkan) =====
 function handleError(e) {
   console.error(e);
-  const name = e.revert?.name || "";
+  const data = [e.data, e.info?.error?.data?.data, e.info?.error?.data, e.error?.data?.data].find((d) => typeof d === "string" && d.startsWith("0x"));
+  const name = e.revert?.name || (data && contract?.interface.parseError(data)?.name) || "";
   const map = {
     NotAuditor: "Hanya auditor yang boleh menyetujui atau menolak milestone.",
     NotVendor: "Hanya vendor proyek ini yang boleh mengunggah bukti.",
