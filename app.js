@@ -19,11 +19,7 @@ const ABI = [
   "event MilestonePaid(uint256 indexed id,uint256 index,uint256 amount)",
   "event MilestoneRejected(uint256 indexed id,uint256 index,string reason)",
   "event ProjectCancelled(uint256 indexed id,address indexed by,uint256 refund,string reason)",
-  "event ProjectCompleted(uint256 indexed id,uint256 tokenId)",
-  "error NotAuditor()","error NotVendor()","error NotParty()","error ProjectNotFound()","error ProjectClosed()",
-  "error InvalidInput()","error WrongFunding(uint256 expected,uint256 sent)","error WrongOrder(uint256 expectedIndex)",
-  "error NotSubmitted()","error AlreadySubmitted()","error PendingReview()","error TransferFailed()",
-  "error OwnableUnauthorizedAccount(address account)"
+  "event ProjectCompleted(uint256 indexed id,uint256 tokenId)"
 ];
 const STATUS = ["Pending", "Submitted", "Paid", "Rejected"];
 const STATUS_ID = ["Belum dikerjakan", "Menunggu verifikasi", "Sudah dicairkan", "Ditolak, perlu bukti baru"];
