@@ -62,7 +62,8 @@ Smart contract: Solidity ^0.8.20, OpenZeppelin v5 (`ERC721URIStorage`, `Ownable`
 
 - Jaringan: Ethereum Sepolia Testnet
 - Alamat kontrak transparanPro-V2: 0x46A088be63c70BB82401785E02225422B2EA96F6 
-- Etherscan (terverifikasi): https://sepolia.etherscan.io/address/0x46A088be63c70BB82401785E02225422B2EA96F6#code 
+- Etherscan (terverifikasi): https://sepolia.etherscan.io/address/0x46A088be63c70BB82401785E02225422B2EA96F6#code
+- Aplikasi (Netlify): https://transparanpro-v2.netlify.app
 
 Setelah deploy, tempel alamat kontrak ke konstanta `CONTRACT_ADDRESS` di `app.js`.
 
